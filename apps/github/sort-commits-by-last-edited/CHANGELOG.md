@@ -1,5 +1,11 @@
 # sort-github-commits-by-last-edited
 
+## 1.2.2
+
+### Patch Changes
+
+- 修复图标样式异常
+
 ## 1.2.1
 
 ### Patch Changes

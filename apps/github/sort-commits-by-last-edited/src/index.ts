@@ -88,13 +88,26 @@ function main(observer: MutationObserver) {
   if (!sortButton) {
     sortButton = document.createElement('button')
     sortButton.textContent = store.sortIcon
-    sortButton.title = 'Sort commits by last edited'
-    sortButton.classList.add('Button', 'Button--iconOnly', 'Button--secondary')
     sortButton.id = SORT_BUTTON_ID
+    sortButton.title = 'Sort commits by last edited'
+    // 改为严格依赖 var 参数, 依赖 class 改动变化较大
+    // sortButton.classList.add('Button', 'Button--iconOnly', 'Button--secondary')
+    sortButton.style.padding = 'unset'
+    sortButton.style.placeContent = 'center'
+    sortButton.style.fontSize = 'var(--text-body-size-medium)'
+    sortButton.style.borderRadius = 'var(--borderRadius-medium)'
+    sortButton.style.backgroundColor = 'var(--button-default-bgColor-rest)'
+    sortButton.style.border = 'var(--borderWidth-thin) solid var(--button-default-borderColor-rest)'
     sortButton.style.width = 'var(--control-xsmall-size)'
     sortButton.style.height = 'var(--control-xsmall-size)'
-    latestCommit.appendChild(sortButton)
     sortButton.addEventListener('click', () => sortRowsByState(sortButton!, true))
+    sortButton.addEventListener('mouseenter', () => {
+      sortButton!.style.backgroundColor = 'var(--button-default-bgColor-hover)'
+    })
+    sortButton.addEventListener('mouseleave', () => {
+      sortButton!.style.backgroundColor = 'var(--button-default-bgColor-rest)'
+    })
+    latestCommit.appendChild(sortButton)
   }
   sortRowsByState(sortButton, false)
 
