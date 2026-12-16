@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GitHub 仪表盘页面自动加载更多（GitHub Dashboard Auto More）
 // @namespace    xiaohuohumax/userscripts/github-dashboard-auto-more
-// @version      1.0.1
+// @version      1.0.2
 // @author       xiaohuohumax
 // @description  我负责点，你负责看！
 // @license      MIT
@@ -9,7 +9,7 @@
 // @source       https://github.com/xiaohuohumax/userscripts.git
 // @downloadURL  https://raw.githubusercontent.com/xiaohuohumax/userscripts/main/dist/github-dashboard-auto-more.user.js
 // @updateURL    https://raw.githubusercontent.com/xiaohuohumax/userscripts/main/dist/github-dashboard-auto-more.user.js
-// @match        https://github.com
+// @match        https://github.com/feed
 // @noframes
 // ==/UserScript==
 
@@ -40,7 +40,7 @@
     return debounced;
   };
   const ID = "github-dashboard-auto-more";
-  const VERSION = "1.0.1";
+  const VERSION = "1.0.2";
   console.log(`${ID}(v${VERSION})`);
   function autoClick() {
     const selectors = ".ajax-pagination-btn.color-bg-overlay";

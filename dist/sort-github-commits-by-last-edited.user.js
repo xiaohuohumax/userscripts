@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GitHub 仓库文件按提交时间排序（Sort Github Commits By Last Edited）
 // @namespace    xiaohuohumax/userscripts/sort-github-commits-by-last-edited
-// @version      1.2.1
+// @version      1.2.2
 // @author       xiaohuohumax
 // @description  GitHub 仓库无法快速查看最新的变更文件？试试这个 GitHub 仓库文件按提交时间排序的用户脚本吧！
 // @license      MIT
@@ -46,7 +46,7 @@
     return debounced;
   };
   const ID = "sort-github-commits-by-last-edited";
-  const VERSION = "1.2.1";
+  const VERSION = "1.2.2";
   var _GM_addValueChangeListener = /* @__PURE__ */ (() => typeof GM_addValueChangeListener != "undefined" ? GM_addValueChangeListener : void 0)();
   var _GM_getValue = /* @__PURE__ */ (() => typeof GM_getValue != "undefined" ? GM_getValue : void 0)();
   var _GM_setValue = /* @__PURE__ */ (() => typeof GM_setValue != "undefined" ? GM_setValue : void 0)();
@@ -142,13 +142,24 @@
     if (!sortButton) {
       sortButton = document.createElement("button");
       sortButton.textContent = store.sortIcon;
-      sortButton.title = "Sort commits by last edited";
-      sortButton.classList.add("Button", "Button--iconOnly", "Button--secondary");
       sortButton.id = SORT_BUTTON_ID;
+      sortButton.title = "Sort commits by last edited";
+      sortButton.style.padding = "unset";
+      sortButton.style.placeContent = "center";
+      sortButton.style.fontSize = "var(--text-body-size-medium)";
+      sortButton.style.borderRadius = "var(--borderRadius-medium)";
+      sortButton.style.backgroundColor = "var(--button-default-bgColor-rest)";
+      sortButton.style.border = "var(--borderWidth-thin) solid var(--button-default-borderColor-rest)";
       sortButton.style.width = "var(--control-xsmall-size)";
       sortButton.style.height = "var(--control-xsmall-size)";
-      latestCommit.appendChild(sortButton);
       sortButton.addEventListener("click", () => sortRowsByState(sortButton, true));
+      sortButton.addEventListener("mouseenter", () => {
+        sortButton.style.backgroundColor = "var(--button-default-bgColor-hover)";
+      });
+      sortButton.addEventListener("mouseleave", () => {
+        sortButton.style.backgroundColor = "var(--button-default-bgColor-rest)";
+      });
+      latestCommit.appendChild(sortButton);
     }
     sortRowsByState(sortButton, false);
     observer2 && observer2.observe(document.body, {
