@@ -20,7 +20,7 @@ export default defineConfig({
         downloadURL: 'https://raw.githubusercontent.com/xiaohuohumax/userscripts/main/dist/github-dashboard-auto-more.user.js',
         noframes: true,
         match: [
-          'https://github.com',
+          'https://github.com/feed',
         ],
       },
     }),
